@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="continer mt-2">
+    <h1 class="alert alert-warning ">الأقسام الرئيسية للمتجر</h1>
+    <div class="row">
+        @foreach (var category in ViewBag.CategoriesList)
+        {
+            <div class="col-4 text-center">
+                <div class="card shadow-sm h-100"> 
+                    <div class="card-body">
+                        <div class="mb-4">
+                               <i class="text-info fas @category.Icon "style="font-size: 80px;"></i>
+                        </div>
+                             <h4>@category.Name</h4>
+
+                            <a asp-action="Products" asp-route-id="@category.Id" class="btn btn-outline-primary">عرض المنتجات</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,26 @@
+﻿@{
+
+}
+
+<div class="container">
+    <h2 class="alert alert-info">معرض المنتجات🛒 </h2>
+     <div class="row mt-5">
+
+        @foreach (dynamic item in ViewBag.FilteredProducts)
+        {
+                     <div class="col-4">
+                         <div class="card  shadow-sm text-center border-primary ">
+                                 <div class="image-container">
+                                     <img src="~/images/@item.Image" class="product-image " alt="">
+                                  </div>
+                             <div class="card-body">      
+                                 <h5 class="card-title mt-2 fw-bold text-primary">@item.Name</h5>
+                                     <p class="card-text text-success">السعر: @item.Price ريال</p>
+                                     <a asp-action="Details" asp-route-name="@item.Name" class="btn btn-primary">عرض التفاصيل</a>
+                             </div>
+                         </div>
+                     </div>
+
+        }
+     </div>
+</div>

@@ -1,0 +1,33 @@
+﻿@{
+	var prd = ViewBag.Product;
+}
+
+
+<div class=continer>
+	<div class="row mt-4">
+		<div class="card">
+			<div class="card-body">
+				<div class="row">
+				<div class="col">
+					<img src="~/Images/@prd.Image" class="product-image "  />
+				</div>
+
+				<div class="col card-title">
+					<h3 text-primary>@prd.Name</h3>
+					<small class="text-secondary">@prd.Description</small>
+				</div>
+
+				<div class="col ">
+					
+					<h4 > السعر: <span class="text-success" > @prd.Price ريال</span></h4>
+					<div class="d-flex gap-2">
+						<a asp-action="Products" asp-route-id="@prd.CategoryId" class="btn btn-secondary">العودة الى المنتجات</a>
+						<a asp-action="Products" asp-route-id="@prd.CategoryId" class="btn btn-success">اضف الى السلة</a>
+					</div>
+					
+				</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
