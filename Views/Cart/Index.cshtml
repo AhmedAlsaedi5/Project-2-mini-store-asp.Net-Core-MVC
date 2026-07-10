@@ -1,0 +1,57 @@
+﻿@inject IHttpContextAccessor HttpContextAccessor
+@{
+	var cartJson = HttpContextAccessor.HttpContext.Session.GetString("ShoppingCart");
+
+	var cart = string.IsNullOrEmpty(cartJson) ? new List<MINI_STORE.ViewModels.CartItemViewModel>()
+		: System.Text.Json.JsonSerializer.Deserialize<List<MINI_STORE.ViewModels.CartItemViewModel>>(cartJson);
+	
+}
+
+
+	<div class="continer">
+		<h2>🛒 سلة التسوق</h2>
+		<div class="row">
+			<div class="col">
+			@if (!cart.Any())
+			{
+				<p>السلة فارغة</p>
+			}
+			else
+			{
+				@foreach (var item in cart)
+				{
+					<div class="card mb-3 shadow-sm">
+						<div class="row g-0 align-items-center">
+							<div class="col-md-2 text-center p-2">
+								<img src="~/Images/@item.Image" class="product-image rounded" alt="@item.ProductName" />
+							</div>
+
+							<div class="col-md-6">
+								<div class="card-body">
+									<h5 class="card-title mb-1">@item.ProductName</h5>
+									<span class="text-muted">الكمية: @item.Quantity</span>
+								</div>
+							</div>
+
+							<div class="col-md-4 text-center">
+										<h5 class="text-primary fw-bold mb-0">@item.Price.ToString() ريال</h5>
+							</div>
+						</div>
+					</div>
+				}
+			}
+
+			</div>
+
+		</div>
+			<div class="row mt-3">
+				<div class="col text-end">
+					<h4>
+						الإجمالي الكلي:
+						<span class="text-primary fw-bold">
+								@cart.Sum(x => x.Price * x.Quantity).ToString() ريال
+						</span>
+					</h4>
+				</div>
+			  </div>
+	</div>

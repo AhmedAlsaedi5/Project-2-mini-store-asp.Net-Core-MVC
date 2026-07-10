@@ -1,0 +1,49 @@
+﻿@model Product
+@{
+    Layout = "_DashboardLayout";
+}
+
+<div class="continer">
+    <div class="row mt-5">
+        <div class="col">
+            <div class="card">
+                <div class="card-header alert alert-info ">
+                    <h2> <i class="bi bi-plus-circle-fill pe-2"></i>تعديل بيانات المنتج</h2>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="Products" asp-action="EditProduct" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" asp-for="Id" />
+                        <div class="mb-4">              
+                            <label class="form-label"> الفئة</label>
+                            <select class="form-select" name="CategoryId" asp-for="CategoryId">
+                                 <option value="" selected="" disabled="">اختر الفئه</option>
+                                @foreach (var category in ViewBag.Categories)
+                                {
+                                            <option value="@category.Id">@category.Name</option>
+                                }
+
+                             </select>     
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label " asp-for="Name">أسم المنتج</label>
+                            <input type="text" asp-for="Name" placeholder="أدخل اسم المنتج" class="form-control" />        
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label" asp-for="Price">سعر المنتج</label>
+                            <input type="text" asp-for="Price" placeholder="أدخل سعر المنتج" class="form-control" />        
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label" asp-for="Image">صورة المنتج</label>
+                            <input type="text" asp-for="Image" placeholder="أضف صور المنتج" class="form-control " />        
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" type="submit"> حفظ التعديلات</button>
+                            <button asp-action="Index" class="btn btn-secondary">الغاء</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>

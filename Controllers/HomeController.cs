@@ -1,13 +1,20 @@
 using Microsoft.AspNetCore.Mvc;
 using MINI_STORE.Models;
 using System.Diagnostics;
+using MINI_STORE.Data;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace MINI_STORE.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly AppDbContext _context;
+        public HomeController(AppDbContext context)
+        {
+            _context = context;
+        }
 
-        private readonly ILogger<HomeController> _logger;
 
         private static dynamic[] _categories =
         {
@@ -27,38 +34,48 @@ namespace MINI_STORE.Controllers
             new { CategoryId = 2, Name = "ﬂ «» »—„Ã…", Price = 90, Description = "œ·Ì· ‘«„· · ⁄·„ «·»—„Ã…", Image = "book.png" }
         };
 
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
+
 
         public IActionResult Index()
         {
-            ViewBag.CategoriesList = _categories;
+            HttpContext.Session.SetString("UserName", "Ahmed");
+            HttpContext.Session.SetInt32("UserId", 1);
+
+
+
+            CookieOptions options = new CookieOptions();
+            options.Expires = DateTime.Now.AddDays(7);
+            Response.Cookies.Append("User", "Ahmed", options);
+
+            ViewBag.CategoriesList = _context.Categories.ToList();
+       
             return View();
         }
 
         public IActionResult Products(int id)
         {
-            var filtered = _products.Where(p=> p.CategoryId == id).ToList();
+            var filtered = _context.Products.Where(p=> p.CategoryId == id).ToList();
 
-            ViewBag.FilteredProducts = filtered;
-            ViewBag.CategoryName = _categories[id];
+            var category = _context.Categories.First(c=> c.Id == id);
+            ViewBag.CategoryName = category.Name;
 
-            return View();
+            return View(filtered);
         }
 
-        public IActionResult Details(string name) 
+        public IActionResult Details(int id) 
         {
-            var product = _products.FirstOrDefault(p=> p.Name == name);
+            var product = _context.ProductDetails.Include(p => p.Product).
+                FirstOrDefault(p => p.ProductId == id);
 
             if (product == null)
                 return NotFound();
 
 			ViewBag.Product = product;
 
-			return View("Details");
+            return View("Details", product);
         }
+
+
 
         public IActionResult Privacy()
         {

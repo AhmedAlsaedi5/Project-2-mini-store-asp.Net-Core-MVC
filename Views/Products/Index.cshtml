@@ -1,0 +1,116 @@
+﻿@model MINI_STORE.ViewModels.DashboardProductViewModel
+@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@inject IViewLocalizer Localizer
+@{
+    Layout = "_DashboardLayout";
+}
+
+<div class="continer">
+    <div class="row mt-5">
+        <div class="col">
+            <div class="card">
+                <div class="card-header alert alert-success ">
+                    <h2> <i class="bi bi-plus-circle-fill pe-2"></i>@SharedLocalizer["AddNewProduct"]</h2>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="Products" asp-action="Create" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-4">  
+                            <label class="form-label"> @SharedLocalizer["Category"]</label>
+                            <select class="form-select"  asp-for="Product.CategoryId">
+                                 <option value="" selected="" disabled="">@SharedLocalizer["ChooseCategory"]</option>
+                                 @foreach(var category in ViewBag.Categories)
+                                {
+                                        <option value="@category.Id">@category.Name</option>
+                                }
+
+                             </select>  
+                             <span asp-validation-for="Product.CategoryId"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label ">@SharedLocalizer["ProductName"]</label>
+                            <input type="text" asp-for="Product.Name" placeholder="@SharedLocalizer["EnterProductName"]" class="form-control" />     
+                            <span asp-validation-for="Product.Name" class="text-danger"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">@SharedLocalizer["ProductPrice"]</label>
+                            <input type="text" asp-for="Product.Price" placeholder="@SharedLocalizer["EnterProductPrice"]" class="form-control" />  
+                            <span asp-validation-for="Product.Price" class="text-danger"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">@SharedLocalizer["ProductImage"]</label>
+                            <input type="file" asp-for="Product.ImageFile" placeholder="@SharedLocalizer["AddProductImage"]" class="form-control " />    
+                            <span asp-validation-for="Product.ImageFile" class="text-danger"></span>
+                        </div>
+
+                        <div>
+                            <button class="btn btn-success ">@SharedLocalizer["Save"]</button>
+                            <button asp-action="Index" class="btn btn-secondary">@SharedLocalizer["Cancel"]</button>
+                        </div>
+                         <span asp-validation-summary="All" class="text-danger"></span>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col">
+            <div class="card">
+            <div class="card-header ">
+                <form method="get" asp-action="Index" >
+                    <label class="form-label">@SharedLocalizer["SearchByProductName"]</label>
+                    <div class=" d-flex col-7 gap-2">
+                    <input type="text" class="form-control" name="searchTerm" value="@ViewBag.CurrentSearch" placeholder="@SharedLocalizer["EnterProductNameToSearch"]" />
+                    <button  type="submit" class="btn btn-outline-primary d-flex"><i class="bi bi-search pe-1"></i> @SharedLocalizer["Search"] </button>
+                    <a asp-action="Index"  class=" btn btn-outline-secondary">@SharedLocalizer["Cancel"]</a>
+                </div> 
+                </form>
+                 
+            </div>
+            <div class="card-body">
+            @if (Model.ProductsList.Count == 0)
+            {
+                    <h5 class="alert alert-warning">@SharedLocalizer["NoProducts"]</h5>
+            }
+            else
+            {
+                        <h5 class="alert alert-warning"> @SharedLocalizer["NumberOfProducts"] @Model.ProductsList.Count </h5>
+            }
+            <table class="table table-striped  ">
+                <thead>
+                    <tr>
+                        <td>#</td>
+                        <td>@SharedLocalizer["ProductName"]</td>
+                        <td>@SharedLocalizer["ProductPrice"]</td>
+                        <td>@SharedLocalizer["Category"]</td>
+                        <td>@SharedLocalizer["ProductImage"]</td>
+                        <td>@SharedLocalizer["Procedure"]</td>
+                    </tr>
+                </thead>
+                <tbody>
+                        @foreach (var item in Model.ProductsList)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.Name</td>
+                            <td>@item.Price</td>
+                            <td>@item.Category.Name</td>
+                            <td>
+                                    <img  src="~/Images/@item.Image" width=50 height=50  class="product-image rounded"/>
+                            </td>
+                            <td><a asp-action="Edit" asp-route-id="@item.Id"><i class="bi bi-pencil-square text-info pe-3"></i></a>
+                                <a  asp-action="Delete" asp-route-id="@item.Id" onclick="return confirm('هل انت متأكد من حذف المنتج!')"><i class="bi bi-trash3 text-danger pe-3"></i></a> </td>   
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

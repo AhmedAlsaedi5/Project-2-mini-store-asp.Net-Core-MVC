@@ -1,0 +1,74 @@
+﻿@model MINI_STORE.ViewModels.DashboardCatgoryViewModel
+@{
+    Layout = "_DashboardLayout";
+}
+
+<div class="continer">
+    <div class="row mt-5">
+        <div class="col">
+            <div class="card">
+                <div class="card-header alert alert-success ">
+                    <h2> <i class="bi bi-plus-circle-fill pe-2"></i>أضافة فئة جديدة</h2>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="Categories" asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-4">
+                            <label class="form-label ">أسم الفئة</label>  
+                            <input type="text" asp-for="Category.Name" placeholder="أدخل اسم الفئة" class="form-control" />  
+                            <span asp-validation-for="Category.Name" class="text-danger"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">الايقونة </label>
+                            <input type="text" asp-for="Category.Icon" placeholder="أدخل ايقونة الفئة" class="form-control" />   
+                            <span asp-validation-for="Category.Icon" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <button class="btn btn-success ">حفظ</button>
+                            <button asp-action="Index" class="btn btn-secondary">الغاء</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col">
+            <div class="card">
+                @if (Model.CategoriesList.Count == 0)
+                {
+                    <h5 class="alert alert-warning">لا توجد فئات</h5>
+                }
+                else
+                {
+                        <h5 class="alert alert-warning"> عدد الفئات @Model.CategoriesList.Count </h5>
+                }
+            <table class="table table-striped table-bordered ">
+                <thead>
+                    <tr>
+                        <td>#</td>
+                        <td>اسم الفئة</td>
+                        <td>الايقونة</td>
+                        <td>اجراء</td>
+                    </tr>
+                </thead>
+                <tbody>
+                        @foreach (var item in Model.CategoriesList)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.Name</td>
+                                <td>@item.Icon</td>
+                                    <td><a href="#"><i class="bi bi-pencil-square text-info pe-3"></i></a>
+                                    <a href="#"><i class="bi bi-trash3 text-danger pe-3"></i></a> </td>
+                            </tr>
+                        }
+                </tbody>
+            </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

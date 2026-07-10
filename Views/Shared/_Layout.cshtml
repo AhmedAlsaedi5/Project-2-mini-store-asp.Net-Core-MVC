@@ -1,4 +1,19 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SharedResource> SharedLocalizer
+@inject IViewLocalizer Localizer
+
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    int? totalItems = HttpContextAccessor.HttpContext.Session.GetInt32("counter");
+}
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -34,6 +49,70 @@
                             <a class="nav-link text-white mx-3 " asp-area="" asp-controller="Home" asp-action="Privacy">حول الشركة</a>
                         </li>
                     </ul>
+                </div>
+                 <div class="d-flex align-items-center gap-3">
+
+                    <partial name="_SelectLanguage" />
+
+                    <div class="vr text-muted" style="height: 20px;"></div>
+
+                    <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-light btn-sm position-relative px-3" style="font-size: 18px;">
+                        <i class="bi bi-cart3"></i> السلة
+                        @if (totalItems > 0)
+                        {
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 12px;">
+                                @totalItems
+                                </span>
+                        }
+                    </a>
+
+                     <div class="vr text-muted" style="height: 20px;"></div>
+
+                     <span class="badge bg-primary p-2 fs-6 fw-normal dropdown">
+                           <a class="text-white text-decoration-none dropdown-toggle"
+                              href="#"
+                              role="button"
+                              data-bs-toggle="dropdown">
+                               <i class="bi bi-person-circle"></i>
+                       
+                                 @if (SignInManager.IsSignedIn(User))
+                                 {
+                                     var user = await UserManager.GetUserAsync(User);
+                                     @user.FirstName
+                                     
+                                     <ul class="dropdown-menu">
+                                           <li>
+                                              <a class="dropdown-item" asp-controller="Products" asp-action="Index">
+                                                   @SharedLocalizer["ControlPanel"]
+                                            </a>
+                                        </li>
+                                     </ul>
+                                 }
+                                 else
+                                 {
+                                     @SharedLocalizer["Guest"]
+                                 }
+                           </a>
+                       
+                                @if (!SignInManager.IsSignedIn(User))
+                                {
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                             <a class="dropdown-item" asp-controller="Account" asp-action="Login">
+                                              @SharedLocalizer["Login"]
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="Account" asp-action="Register">
+                                              @SharedLocalizer["CreateAccount"]
+                                            </a>
+                                        </li>
+                                    </ul>
+                                }
+                  </span>
+
+                </div>
+
                 </div>
             </div>
         </nav>
